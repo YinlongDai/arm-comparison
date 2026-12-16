@@ -366,5 +366,109 @@
   {
     "path": "models/yam/yam.xml",
     "sha256": "36203fe5c845afbd201d3cea4c94f6e4b8e1a2929038c1e4aa22ad30e076322e"
+  },
+  {
+    "path": "models/piper_x/LICENSE",
+    "sha256": "247944c63de1573653722ba784f96123da267105b7b48577e0c8826a24b809f6"
+  },
+  {
+    "path": "models/piper_x/meshes/base_link.stl",
+    "sha256": "b732cf8a1f8435f51e3ec860f11189c3ec63744d3df008b7d3e9b6505dfc483d"
+  },
+  {
+    "path": "models/piper_x/meshes/dae/base_link.dae",
+    "sha256": "706008b1e425227d42fb490febb6a54a2a294a39911b8cf4e9ca4b8c61eb42bd"
+  },
+  {
+    "path": "models/piper_x/meshes/dae/flange.dae",
+    "sha256": "421c3e20c6109df3c96c5ce18ff0b2609b6604135ff790e4bfc1d9a281b0701a"
+  },
+  {
+    "path": "models/piper_x/meshes/dae/gripper_base.dae",
+    "sha256": "aaea10ec06709d6a3343dd3378553eee3df40b43ee276df10c5b68ac7f61bae2"
+  },
+  {
+    "path": "models/piper_x/meshes/dae/gripper_link1.dae",
+    "sha256": "b4aaf0e024d09eb0454e70e0c5092638edcf7da7c253d1effdeeaec46f76427b"
+  },
+  {
+    "path": "models/piper_x/meshes/dae/gripper_link2.dae",
+    "sha256": "0da1350898b2787b76b84698253aeb1efd2ddb6360b2fa2ae03ecff389883af8"
+  },
+  {
+    "path": "models/piper_x/meshes/dae/link1.dae",
+    "sha256": "6448c874d7106738d20cdd044e0e88f86262935f0bc3bdc072c5025bcf47ecfd"
+  },
+  {
+    "path": "models/piper_x/meshes/dae/link2.dae",
+    "sha256": "05ad1975346a330129dbce02131405dba6f51d74d0e5f3a70ec154ef219d9163"
+  },
+  {
+    "path": "models/piper_x/meshes/dae/link3.dae",
+    "sha256": "001b0b97dd514a9f8e6b321e12a8005d17198eb8b60ec443b9bd67251a3790ce"
+  },
+  {
+    "path": "models/piper_x/meshes/dae/link4.dae",
+    "sha256": "cda6aab6dfefb13d5409a691d7486c4253737f114cca9ada67da36a10fb08123"
+  },
+  {
+    "path": "models/piper_x/meshes/dae/link5.dae",
+    "sha256": "8c2a2da46dfe9d13fc8841a990694c77106c27be292fac4fc42a86cd78a2dee1"
+  },
+  {
+    "path": "models/piper_x/meshes/dae/link6.dae",
+    "sha256": "7e6076e2574f042f5067dd431e96486249cffbc8ab292fb66cb68848ad5bab9a"
+  },
+  {
+    "path": "models/piper_x/meshes/flange.stl",
+    "sha256": "f9ce752f93a6598858a779e3d8755a09e466b588efcffc3a1c3953773753a22b"
+  },
+  {
+    "path": "models/piper_x/meshes/gripper_base.stl",
+    "sha256": "0b839dc0bcb7d94e3422c74f6396b54a0441ba4836448ab5586e7f372d1bdbf3"
+  },
+  {
+    "path": "models/piper_x/meshes/gripper_link1.stl",
+    "sha256": "475a7d8db056524d7659fadf5a2c307d62791047b6214d733dfc7846ed1c613d"
+  },
+  {
+    "path": "models/piper_x/meshes/gripper_link2.stl",
+    "sha256": "3f88d534a85e28a33ef7d2061adacbd1d25214aa9325f9e464aad0f9e4b74606"
+  },
+  {
+    "path": "models/piper_x/meshes/link1.stl",
+    "sha256": "60c53c4d5d20c5b663cc4ced2f5e322d2a857baa6e79cef04a33b5f9f7c1e985"
+  },
+  {
+    "path": "models/piper_x/meshes/link2.stl",
+    "sha256": "0316b881cd0bae6c9f8f794fabdee7fbf041f83f2f75980d34b67555fe8a3561"
+  },
+  {
+    "path": "models/piper_x/meshes/link3.stl",
+    "sha256": "c51994fa4ca6a0577cfc65fe5a666ad47ad6af8dc98fbe81b71c4a7fe8ad09a5"
+  },
+  {
+    "path": "models/piper_x/meshes/link4.stl",
+    "sha256": "10b69bde5305c53fbb4a6dc4e910e8604d54d250a969e6cda8128d8244989831"
+  },
+  {
+    "path": "models/piper_x/meshes/link5.stl",
+    "sha256": "fb7ab27270e6b5fa0b2e6df9fa37722062f4ff397cd4f89883d23551bedd0801"
+  },
+  {
+    "path": "models/piper_x/meshes/link6.stl",
+    "sha256": "8c391520fd963fe4f9b46afcde82ceeab2a93b73c01fc5debe039fe632f597e6"
+  },
+  {
+    "path": "models/piper_x/urdf/piper_x_description.urdf",
+    "sha256": "34126caac7d5b37bc2409f337ac246afbe0bb8cd47fc9f16df5038f19bd21e3a"
+  },
+  {
+    "path": "models/piper_x/urdf/piper_x_with_gripper_description.xacro",
+    "sha256": "0ee3f52f9acf3060a7f3e439c6e5e46b6a53d4fa509dd495045548be6b7f90cd"
+  },
+  {
+    "path": "models/piper_x/urdf/viewer.urdf",
+    "sha256": "3dd72c94b714b83747012a0bb9f4a4ddb4616bf780b2c0f9325ca9d9602e28ce"
   }
 ]

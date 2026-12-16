@@ -1,12 +1,14 @@
-# PiPER · B601-RS · YAM — interactive arm viewer
+# PiPER · B601-RS · YAM · PiPER-X — interactive arm viewer
 
-A local **Viser** program showing the three manufacturer robot models at the same scale. Drag each end-effector target to move that arm with inverse kinematics.
+A local **Viser** program showing the four manufacturer robot models at the same scale. Drag each end-effector target to move that arm with inverse kinematics.
 
 ## Open
 
 On **macOS**, install Python 3.12+ or `uv`, then double-click **run.command** in the downloaded or cloned project folder. It starts the local server and opens http://127.0.0.1:8080. First launch installs Python dependencies into a private environment in the project folder. Leave its terminal open while using the viewer; press Control-C there to stop it.
 
 On other systems, install Python 3.12+, create a virtual environment, install `requirements.txt`, then run `python viewer.py`. Visit http://127.0.0.1:8080 in a browser. You can select another port with `--port 8081`.
+
+The default row places PiPER-X directly beside YAM, with adjacent bases 0.3 m apart.
 
 ## Controls
 
@@ -17,6 +19,8 @@ On other systems, install Python 3.12+, create a virtual environment, install `r
 - Expand an arm's panel for target XYZ coordinates, gripper opening, joint sliders, and reset.
 - **Base spacing (m)** changes separation between neighboring arms, initially 0.3 m.
 - **Fit all arms in view** reframes the camera for the current canvas and spacing.
+- **Show virtual links and joint points** draws a line through J1–J6 joint centers to the tool center, updating with each pose. These lines show the kinematic chain rather than the physical link shapes.
+- Disable **Show robot meshes** to see the virtual links without the robot surfaces obscuring them.
 - **Download joint poses** exports configurations and target transforms as JSON.
 
 The colored dot marks the actual tool position. An orange line and a residual readout show how far it is from an unreachable or joint-limited target. The local numerical solver can also stop at a local solution; an unreached target does not prove the robot can never reach that point. Reset or adjust joint sliders to try another posture.
@@ -29,11 +33,12 @@ The models and meshes are included locally, so using the viewer requires no onli
 |---|---|---|
 | AgileX PiPER | https://github.com/agilexrobotics/agx_arm_urdf | Standard PiPER with stock parallel gripper |
 | Seeed reBot B601-RS | https://github.com/Seeed-Projects/reBot-DevArm | RS model with gripper |
+| AgileX PiPER-X | https://github.com/agilexrobotics/agx_arm_urdf | PiPER-X with stock parallel gripper |
 | I2RT YAM | https://github.com/i2rt-robotics/i2rt | Standard YAM v1 with linear gripper |
 
-PiPER's one gripper Xacro include was flattened and its package mesh paths changed to local relative paths. No source joint transforms or joint limits were changed. The Seeed and YAM viewer URDFs are copies of their originals.
+PiPER and PiPER-X's gripper Xacro includes were flattened and their package mesh paths changed to local relative paths. No source joint transforms or joint limits were changed. The Seeed and YAM viewer URDFs are copies of their originals.
 
-Tool targets use **estimated grasp centers**, not calibrated tool frames: PiPER is `gripper_base` + 138 mm along local Z; Seeed uses the supplied `gripper_end` frame; YAM is `gripper` + 100 mm along local Z. These are easy to change in `MODELS` in `viewer.py`.
+Tool targets use **estimated grasp centers**, not calibrated tool frames: PiPER and PiPER-X use `gripper_base` + 138 mm along local Z; Seeed uses the supplied `gripper_end` frame; YAM is `gripper` + 100 mm along local Z. These are easy to change in `MODELS` in `viewer.py`.
 
 This is a **kinematic visualization**. It does not model collision avoidance, payload, motor torque, speed limits, or physical dynamics, and does not connect to real robot hardware. It is useful for comparing geometry and exploring poses, rather than certifying reachability or executing a physical trajectory. Manufacturer marketing reach measurements may use different endpoints.
 

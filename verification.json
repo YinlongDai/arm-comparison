@@ -6,7 +6,7 @@
     "position_ik_max_error_mm": 0.0001592559562541899,
     "pose_ik_error_mm": 2.993899240671719e-05,
     "pose_ik_rotation_error_deg": 2.399503833590964e-05,
-    "median_solve_ms": 2.103750011883676,
+    "median_solve_ms": 2.2347919875755906,
     "unreachable_error_m": 7.819603515796869
   },
   {
@@ -16,7 +16,7 @@
     "position_ik_max_error_mm": 0.00020901622556753673,
     "pose_ik_error_mm": 4.2650130595236685e-05,
     "pose_ik_rotation_error_deg": 2.9004560669647227e-05,
-    "median_solve_ms": 0.9591670241206884,
+    "median_solve_ms": 0.9898749995045364,
     "unreachable_error_m": 7.796461213669631
   },
   {
@@ -26,7 +26,17 @@
     "position_ik_max_error_mm": 0.00029681846717225755,
     "pose_ik_error_mm": 5.079951063292512e-05,
     "pose_ik_rotation_error_deg": 2.5435120825675453e-05,
-    "median_solve_ms": 1.3970829895697534,
+    "median_solve_ms": 1.3447919627651572,
     "unreachable_error_m": 7.853077268902471
+  },
+  {
+    "robot": "AgileX PiPER-X",
+    "fk_max_error": 1.3322676295501878e-15,
+    "jacobian_max_error": 3.69345360795581e-07,
+    "position_ik_max_error_mm": 0.0003275787820616344,
+    "pose_ik_error_mm": 3.6852756747859626e-05,
+    "pose_ik_rotation_error_deg": 2.3743781835024516e-05,
+    "median_solve_ms": 2.479374990798533,
+    "unreachable_error_m": 7.779040289611224
   }
 ]

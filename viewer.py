@@ -28,11 +28,13 @@ class Model:
 # TCPs are display grasp-center estimates; the supplied URDFs don't all define a TCP.
 MODELS = [
     Model('piper', 'AgileX PiPER', 'piper/urdf/viewer.urdf', 'gripper_base', (0, 0, .138),
-          (0, 1.1, -1.25, 0, .25, 0), (90, 173, 255), (0, -.3, 0)),
+          (0, 1.1, -1.25, 0, .25, 0), (90, 173, 255), (0, -.45, 0)),
     Model('b601_rs', 'Seeed B601-RS', 'b601_rs/urdf/viewer.urdf', 'gripper_end', (0, 0, 0),
-          (0, 1.15, 1.15, 0, .2, 0), (135, 220, 115), (0, 0, 0)),
+          (0, 1.15, 1.15, 0, .2, 0), (135, 220, 115), (0, -.15, 0)),
     Model('yam', 'I2RT YAM', 'yam/viewer.urdf', 'gripper', (0, 0, .10),
-          (0, 1.1, 1.2, 0, .2, 0), (241, 174, 95), (0, .3, 0)),
+          (0, 1.1, 1.2, 0, .2, 0), (241, 174, 95), (0, .15, 0)),
+    Model('piper_x', 'AgileX PiPER-X', 'piper_x/urdf/viewer.urdf', 'gripper_base', (0, 0, .138),
+          (0, 1.1, -1.25, 0, .25, 0), (195, 140, 255), (0, .45, 0)),
 ]
 
 def transform(xyz=None, rpy=None):
@@ -136,6 +138,12 @@ class ArmView:
         server.scene.add_label(path+'/name',model.title,position=(.05,0,-.04),anchor='top-center',font_screen_scale=1.2)
         self.frame=server.scene.add_frame(path+'/tcp',position=pose[:3,3],wxyz=to_wxyz(pose[:3,:3]),
             axes_length=.07,axes_radius=.002,visible=False)
+        self.virtual_links=server.scene.add_line_segments(path+'/virtual_links',
+            points=np.zeros((6,2,3)),colors=model.color,thickness=5,
+            thickness_units='screen',visible=False)
+        self.joint_points=server.scene.add_point_cloud(path+'/joint_points',
+            points=np.zeros((7,3)),colors=(255,255,255),point_size=.022,
+            point_shape='circle',precision='float32',visible=False)
         with server.gui.add_folder(model.title, expand_by_default=model.key=='piper'):
             self.status=server.gui.add_markdown('Ready')
             self.xyz=server.gui.add_vector3('Target XYZ (m)',initial_value=self.target_position,step=.01,
@@ -189,7 +197,7 @@ class ArmView:
 
     def config(self):
         cfg=dict(zip(self.kin.names,self.q))
-        if self.model.key=='piper':cfg['gripper']=self.grip*.07
+        if self.model.key in ('piper','piper_x'):cfg['gripper']=self.grip*.07
         elif self.model.key=='b601_rs':
             cfg['gripper_joint1']=self.grip*.05;cfg['gripper_joint2']=self.grip*.05
         else:cfg['joint7']=-self.grip*.04695;cfg['joint8']=-self.grip*.04695
@@ -213,6 +221,10 @@ class ArmView:
         error=float(np.linalg.norm(pose[:3,3]-self.target_position))
         angle=float(np.rad2deg(np.linalg.norm(Rotation.from_matrix(self.target_rotation@pose[:3,:3].T).as_rotvec())))
         self.visual.update_cfg(self.config())
+        centers=np.array([self.urdf.get_transform(self.kin.joints[n]['child'])[:3,3]
+                          for n in self.kin.names]+[pose[:3,3]])
+        self.virtual_links.points=np.stack((centers[:-1],centers[1:]),axis=1)
+        self.joint_points.points=centers
         self.actual.position=pose[:3,3];self.frame.position=pose[:3,3];self.frame.wxyz=to_wxyz(pose[:3,:3])
         self.error_line.points=np.array([[pose[:3,3],self.target_position]])
         self.error_line.visible=error>.003
@@ -294,7 +306,7 @@ def main():
     server.scene.add_grid('/floor',width=3,height=5,cell_size=.1,section_size=.5,
         cell_color=(66,76,94),section_color=(92,111,140),plane_color=(24,29,39),plane_opacity=.7,
         position=(0,0,-.018))
-    server.gui.add_markdown('# Three arms, one scale\nDrag the **colored arrows** to move a gripper. Drag the **small squares** to move within a plane.\n\nDrag empty space to orbit; right-drag to pan; scroll to zoom.')
+    server.gui.add_markdown('# Four arms, one scale\nDrag the **colored arrows** to move a gripper. Drag the **small squares** to move within a plane.\n\nDrag empty space to orbit; right-drag to pan; scroll to zoom.')
     arms=[];pedestals=[]
     for model in MODELS:
         print('Loading '+model.title,flush=True)
@@ -307,12 +319,16 @@ def main():
         fit=server.gui.add_button('Fit all arms in view')
         reset=server.gui.add_button('Reset all arms')
         frames=server.gui.add_checkbox('Show tool coordinate frames',False)
+        links=server.gui.add_checkbox('Show virtual links and joint points',False,
+            hint='Connects J1–J6 joint origins to the tool center. Updates as the arms move.')
+        meshes=server.gui.add_checkbox('Show robot meshes',True,
+            hint='Disable for an unobstructed view of the virtual links.')
         export=server.gui.add_button('Download joint poses')
         server.gui.add_markdown('Models use metres and original URDF joint limits. Targets are grasp-center estimates. This is a kinematic viewer; collisions and loads are not simulated.\n\nSources: [AgileX](https://github.com/agilexrobotics/agx_arm_urdf) · [Seeed](https://github.com/Seeed-Projects/reBot-DevArm) · [I2RT](https://github.com/i2rt-robotics/i2rt)')
     @spacing.on_update
     def change_spacing(event):
         for i,arm in enumerate(arms):
-            arm.base=np.array([0.,(i-1)*spacing.value,0.])
+            arm.base=np.array([0.,(i-(len(arms)-1)/2)*spacing.value,0.])
             arm.root.position=arm.base
             pedestals[i].position=arm.base+np.array([0,0,-.007])
     @fit.on_click
@@ -324,6 +340,14 @@ def main():
     @frames.on_update
     def show_frames(event):
         for arm in arms:arm.frame.visible=frames.value
+    @links.on_update
+    def show_links(event):
+        for arm in arms:
+            arm.virtual_links.visible=links.value
+            arm.joint_points.visible=links.value
+    @meshes.on_update
+    def show_meshes(event):
+        for arm in arms:arm.visual.show_visual=meshes.value
     @export.on_click
     def download(event):
         data={}
@@ -336,7 +360,8 @@ def main():
     def camera(client):
         aspect = client.camera.aspect
         fov = np.deg2rad(48)
-        distance = max(2.5, (spacing.value+.4) / (np.tan(fov/2)*aspect))
+        half_span = (len(arms)-1)*spacing.value/2
+        distance = max(2.5, (half_span+.4) / (np.tan(fov/2)*aspect))
         center = np.array([.15,0,.32])
         direction = np.array([1.,0.,.75]); direction /= np.linalg.norm(direction)
         client.camera.position=center+distance*direction
